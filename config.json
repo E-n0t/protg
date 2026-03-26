@@ -1,0 +1,39 @@
+{
+  "name": "TgWsProxy",
+  "version": "1.0.0",
+  "slug": "tgwsproxy",
+  "description": "Telegram WebSocket Proxy for bypassing restrictions in Home Assistant",
+  "url": "https://github.com/yourusername/tgwsproxy-ha",
+  "arch": ["amd64", "armv7", "aarch64", "i386"],
+  "startup": "services",
+  "boot": "auto",
+  "options": {
+    "port": 1080,
+    "host": "0.0.0.0",
+    "dc_ip": [
+      "2:149.154.167.220",
+      "4:149.154.167.220",
+      "5:149.154.167.221",
+      "3:149.154.167.221"
+    ],
+    "verbose": false,
+    "log_level": "info",
+    "buffer_size_kb": 256,
+    "pool_size": 4
+  },
+  "schema": {
+    "port": "int(1024,65535)",
+    "host": "str",
+    "dc_ip": ["str"],
+    "verbose": "bool",
+    "log_level": "match(debug|info|warning|error)",
+    "buffer_size_kb": "int(64,4096)",
+    "pool_size": "int(1,16)"
+  },
+  "privileged": [
+    "SYSTEM_ADMIN"
+  ],
+  "network": {
+    "172.30.32.0/23": {}
+  }
+}
